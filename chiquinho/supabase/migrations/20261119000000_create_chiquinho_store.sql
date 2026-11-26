@@ -64,6 +64,9 @@ alter table public.orders enable row level security;
 alter table public.order_items enable row level security;
 alter table public.customer_points enable row level security;
 
+grant usage on schema public to anon, authenticated;
+grant select on table public.products, public.coupons to anon, authenticated;
+
 drop policy if exists "Products are publicly readable" on public.products;
 create policy "Products are publicly readable"
 on public.products for select
@@ -132,7 +135,7 @@ begin
     if coalesce(btrim(p_profile_email), '') <> '' then
         insert into public.customers (name, email)
         values (
-            coalesce(nullif(btrim(p_profile_name), ''), 'Cliente Chiquinho'),
+            coalesce(nullif(btrim(p_profile_name), ''), 'Cliente Chiquinha'),
             lower(btrim(p_profile_email))
         )
         on conflict (email) do update set name = excluded.name

@@ -47,6 +47,9 @@ const profileNameDisplay = document.querySelector(".profile-name");
 const profileEmailDisplay = document.querySelector(".profile-email");
 const profileInitial = document.querySelector(".profile-initial");
 const profilePointsValue = document.querySelector(".profile-points-value");
+const feedbackForm = document.querySelector("#feedback-form");
+const feedbackSubmit = feedbackForm.querySelector(".feedback-button");
+const feedbackStatus = feedbackForm.querySelector(".feedback-form-status");
 let toastTimeout;
 let lastFocusedElement;
 let orderComplete = false;
@@ -554,6 +557,57 @@ profileForm.addEventListener("submit", (event) => {
     localStorage.setItem("chiquinho.demo-profile-email", email);
     renderProfile();
     showToast("Perfil salvo neste navegador");
+});
+feedbackForm.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    feedbackStatus.className = "feedback-form-status";
+    feedbackStatus.textContent = "";
+
+    if (!supabaseClient) {
+        feedbackStatus.classList.add("is-error");
+        feedbackStatus.textContent = "O envio de feedback ainda não está configurado.";
+        return;
+    }
+
+    const formData = new FormData(feedbackForm);
+    const feedback = {
+        rating: Number(formData.get("rating")),
+        product_feedback: String(formData.get("product_feedback") || "").trim(),
+        service_rating: String(formData.get("service_rating") || ""),
+        improvement: String(formData.get("improvement") || "").trim(),
+        comment: String(formData.get("comment") || "").trim(),
+        website: String(formData.get("website") || "").trim()
+    };
+
+    feedbackSubmit.disabled = true;
+    feedbackSubmit.textContent = "Enviando...";
+
+    try {
+        const { data, error } = await supabaseClient.functions.invoke("send-feedback", {
+            body: feedback
+        });
+
+        if (error) throw error;
+        if (!data?.saved || typeof data.emailSent !== "boolean") {
+            throw new Error("Resposta inválida do serviço de feedback.");
+        }
+
+        feedbackForm.reset();
+        if (data.emailSent) {
+            feedbackStatus.classList.add("is-success");
+            feedbackStatus.textContent = "Obrigada! Seu feedback foi enviado para nossa equipe.";
+        } else {
+            feedbackStatus.classList.add("is-warning");
+            feedbackStatus.textContent = "Seu feedback foi salvo, mas não foi possível enviar a notificação por e-mail.";
+        }
+    } catch (error) {
+        console.error("Não foi possível enviar o feedback.", error);
+        feedbackStatus.classList.add("is-error");
+        feedbackStatus.textContent = "Não foi possível enviar agora. Tente novamente em alguns instantes.";
+    } finally {
+        feedbackSubmit.disabled = false;
+        feedbackSubmit.textContent = "Enviar feedback →";
+    }
 });
 profileNameInput.addEventListener("input", () => {
     profileNameInput.setCustomValidity("");

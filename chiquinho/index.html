@@ -4,8 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#faf7f0">
-    <meta name="description" content="Descubra seu próximo sabor favorito na Chiquinho Sorvetes. Casquinhas, milk-shakes e sobremesas para deixar o dia mais gostoso.">
-    <title>Chiquinho Sorvetes | Um dia mais gostoso</title>
+    <meta name="description" content="Descubra seu próximo sabor favorito na Chiquinha Sorvetes. Casquinhas, milk-shakes e sobremesas para deixar o dia mais gostoso.">
+    <title>Chiquinha Sorvetes | Um dia mais gostoso</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -17,8 +17,8 @@
 <body>
     <header class="site-header">
         <div class="header-inner">
-            <a class="brand" href="#home" aria-label="Chiquinho Sorvetes — início">
-                <span class="brand-name">Chiquinho<span>.</span></span>
+            <a class="brand" href="#home" aria-label="Chiquinha Sorvetes — início">
+                <span class="brand-name">Chiquinha<span>.</span></span>
                 <span class="brand-caption">SORVETES & MOMENTOS</span>
             </a>
 
@@ -34,6 +34,7 @@
                 <a href="#clube">Clube doce</a>
                 <a href="#about">Sobre nós</a>
                 <a href="#reviews">Avaliações</a>
+                <a href="#feedbacks">Feedbacks</a>
             </nav>
 
             <div class="header-actions">
@@ -64,11 +65,11 @@
 
         <section class="about section-shell" id="about" aria-labelledby="about-title">
             <div class="about-image" data-reveal>
-                <img src="sobre2.png" alt="Milk-shake e sobremesa Chiquinho Sorvetes em uma ilustração colorida" loading="lazy">
+                <img src="sobre2.png" alt="Milk-shake e sobremesa Chiquinha Sorvetes em uma ilustração colorida" loading="lazy">
                 <span class="about-sticker" aria-hidden="true">Feito para<br>alegrar seu dia</span>
             </div>
             <div class="about-copy" data-reveal>
-                <span class="eyebrow">Muito prazer, somos a Chiquinho</span>
+                <span class="eyebrow">Muito prazer, somos a Chiquinha</span>
                 <h2 id="about-title">O Que Faz Nossos Sorvetes Especiais</h2>
                 <p>A gente acredita que os melhores momentos podem começar com uma sobremesa. Por isso, cada opção combina cremosidade, ingredientes deliciosos e aquele cuidado que faz toda a diferença.</p>
                 <p>Da casquinha clássica ao milk-shake caprichado, temos sabores para acompanhar encontros, comemorações ou simplesmente deixar um dia comum muito mais gostoso.</p>
@@ -227,12 +228,66 @@
                 </div>
             </div>
         </section>
+
+        <section class="feedback-section" id="feedbacks" aria-labelledby="feedback-title">
+            <div class="feedback-card" data-reveal>
+                <div class="feedback-icon" aria-hidden="true">♡</div>
+                <div class="feedback-copy">
+                    <span class="eyebrow">Conta pra gente</span>
+                    <h2 id="feedback-title">Sua opinião é importante!</h2>
+                    <p>Seu carinho e suas ideias ajudam a deixar cada experiência ainda mais gostosa. Compartilhe com a gente como foi seu momento Chiquinha.</p>
+                    <form class="feedback-form" id="feedback-form">
+                        <fieldset class="feedback-fieldset">
+                            <legend class="feedback-label">Quantas estrelas você dá para a Chiquinha?</legend>
+                            <div class="feedback-rating">
+                                <label><input type="radio" name="rating" value="1" required><span>1</span></label>
+                                <label><input type="radio" name="rating" value="2"><span>2</span></label>
+                                <label><input type="radio" name="rating" value="3"><span>3</span></label>
+                                <label><input type="radio" name="rating" value="4"><span>4</span></label>
+                                <label><input type="radio" name="rating" value="5"><span>5</span></label>
+                            </div>
+                        </fieldset>
+                        <div class="feedback-field">
+                            <label class="feedback-label" for="feedback-products">O que você achou dos nossos produtos?</label>
+                            <textarea class="feedback-textarea" id="feedback-products" name="product_feedback" rows="3" maxlength="2000" required></textarea>
+                        </div>
+                        <div class="feedback-field">
+                            <label class="feedback-label" for="feedback-service">Como foi sua experiência com nosso atendimento?</label>
+                            <select class="feedback-select" id="feedback-service" name="service_rating" required>
+                                <option value="" selected disabled>Selecione uma opção</option>
+                                <option value="Excelente">Excelente</option>
+                                <option value="Bom">Bom</option>
+                                <option value="Regular">Regular</option>
+                                <option value="Ruim">Ruim</option>
+                            </select>
+                        </div>
+                        <div class="feedback-field">
+                            <label class="feedback-label" for="feedback-improvement">O que podemos melhorar? <span>(opcional)</span></label>
+                            <textarea class="feedback-textarea" id="feedback-improvement" name="improvement" rows="3" maxlength="2000"></textarea>
+                        </div>
+                        <div class="feedback-field">
+                            <label class="feedback-label" for="feedback-comment">Deixe um comentário ou sugestão <span>(opcional)</span></label>
+                            <textarea class="feedback-textarea" id="feedback-comment" name="comment" rows="3" maxlength="2000"></textarea>
+                        </div>
+                        <div class="feedback-honeypot" aria-hidden="true">
+                            <label for="feedback-website">Deixe este campo vazio</label>
+                            <input id="feedback-website" name="website" type="text" tabindex="-1" autocomplete="off">
+                        </div>
+                        <div class="feedback-form-actions">
+                            <button class="button feedback-button" type="submit">Enviar feedback <span aria-hidden="true">→</span></button>
+                            <p class="feedback-privacy-note">Seu feedback é anônimo. Não inclua dados pessoais; a resposta será enviada à nossa equipe.</p>
+                            <p class="feedback-form-status" role="status" aria-live="polite"></p>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>
     </main>
 
     <footer class="site-footer">
         <div class="footer-inner">
-            <a class="brand footer-brand" href="#home" aria-label="Chiquinho Sorvetes — voltar ao início">
-                <span class="brand-name">Chiquinho<span>.</span></span>
+            <a class="brand footer-brand" href="#home" aria-label="Chiquinha Sorvetes — voltar ao início">
+                <span class="brand-name">Chiquinha<span>.</span></span>
                 <span class="brand-caption">SORVETES & MOMENTOS</span>
             </a>
             <nav class="footer-navigation" aria-label="Navegação do rodapé">
@@ -241,14 +296,15 @@
                 <a href="#clube">Clube doce</a>
                 <a href="#about">Sobre nós</a>
                 <a href="#reviews">Avaliações</a>
+                <a href="#feedbacks">Feedbacks</a>
             </nav>
             <div class="social-links" aria-label="Redes sociais">
-                <a href="https://www.instagram.com/chiquinhosorvetes/" aria-label="Instagram da Chiquinho Sorvetes" target="_blank" rel="noopener noreferrer">ig</a>
-                <a href="https://www.facebook.com/chiquinhosorvetes/" aria-label="Facebook da Chiquinho Sorvetes" target="_blank" rel="noopener noreferrer">f</a>
-                <a href="https://www.tiktok.com/@chiquinhosorvetes" aria-label="TikTok da Chiquinho Sorvetes" target="_blank" rel="noopener noreferrer">♪</a>
+                <a href="https://www.instagram.com/chiquinhosorvetes/" aria-label="Instagram da Chiquinha Sorvetes" target="_blank" rel="noopener noreferrer">ig</a>
+                <a href="https://www.facebook.com/chiquinhosorvetes/" aria-label="Facebook da Chiquinha Sorvetes" target="_blank" rel="noopener noreferrer">f</a>
+                <a href="https://www.tiktok.com/@chiquinhosorvetes" aria-label="TikTok da Chiquinha Sorvetes" target="_blank" rel="noopener noreferrer">♪</a>
             </div>
         </div>
-        <p class="copyright">© 2026 Chiquinho Sorvetes. Todos os direitos reservados.</p>
+        <p class="copyright">© 2026 Chiquinha Sorvetes. Todos os direitos reservados.</p>
     </footer>
 
     <button class="cart-trigger" type="button" aria-label="Abrir carrinho, 0 itens" aria-expanded="false" aria-controls="cart-panel">
@@ -260,7 +316,7 @@
     <section class="profile-panel" id="profile-panel" role="dialog" aria-modal="true" aria-labelledby="profile-title" aria-hidden="true">
         <div class="profile-header">
             <div>
-                <span class="eyebrow">Clube Chiquinho</span>
+                <span class="eyebrow">Clube Chiquinha</span>
                 <h2 id="profile-title">Meu perfil</h2>
             </div>
             <button class="profile-close" type="button" aria-label="Fechar perfil">×</button>

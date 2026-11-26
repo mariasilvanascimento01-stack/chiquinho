@@ -24,3 +24,27 @@ O endereço deve responder com uma lista JSON contendo produtos.
 ## 3. Segurança
 
 Os produtos e cupons têm leitura pública. O checkout usa uma função RPC no servidor do Supabase, que recalcula preços e descontos com base no banco.
+
+## Receber feedbacks do site
+
+O formulário da seção **Feedbacks** é enviado para uma Edge Function. Cada resposta é armazenada em `public.feedbacks`; depois, a função envia uma notificação para `FEEDBACK_TO_EMAIL` usando o Resend. O formulário não solicita nome nem e-mail de quem responde.
+
+Antes de publicar:
+
+1. Aplique `supabase/migrations/20261125000000_create_feedback_submissions.sql` pelo SQL Editor do Supabase.
+2. Crie uma conta no Resend, verifique um domínio para envio e gere uma chave de API.
+3. Vincule o projeto pelo Supabase CLI e cadastre os segredos no projeto:
+
+   ```powershell
+   supabase link --project-ref SEU_PROJECT_REF
+   supabase secrets set RESEND_API_KEY=SUA_CHAVE_RESEND FEEDBACK_TO_EMAIL=SEU_EMAIL FEEDBACK_FROM_EMAIL="Chiquinha Feedback <feedback@SEU_DOMINIO_VERIFICADO>"
+   ```
+
+   Use o e-mail de destino desejado no lugar de `SEU_EMAIL`. Não coloque essas chaves no código nem as envie pelo chat.
+4. Publique a função:
+
+   ```powershell
+   supabase functions deploy send-feedback
+   ```
+
+A função é pública para aceitar envios sem login; as respostas da tabela não têm leitura pública. Se a notificação por e-mail falhar depois que a resposta for salva, o site informa que ela foi armazenada, e o erro pode ser verificado nos logs da Edge Function.

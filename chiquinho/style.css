@@ -869,6 +869,182 @@ img {
     background: rgba(233, 226, 243, 0.52);
 }
 
+.feedback-section {
+    padding: 7.5rem 0;
+    background: #E3DEF9;
+}
+
+.feedback-card {
+    display: grid;
+    width: min(100% - 5.6rem, 90rem);
+    grid-template-columns: 10rem minmax(0, 1fr);
+    align-items: center;
+    gap: 3.2rem;
+    margin: 0 auto;
+    padding: 4.8rem;
+    border: 0.1rem solid rgba(128, 100, 181, 0.14);
+    border-radius: 3rem;
+    background: linear-gradient(135deg, #fff 0%, #fbf9ff 100%);
+    box-shadow: var(--shadow-soft);
+}
+
+.feedback-icon {
+    display: grid;
+    width: 10rem;
+    height: 10rem;
+    place-items: center;
+    border-radius: 50%;
+    background: #f3efff;
+    color: var(--color-purple);
+    font-size: 6rem;
+    line-height: 1;
+}
+
+.feedback-copy h2 {
+    margin: 0.8rem 0 1.2rem;
+    color: var(--color-ink);
+    font-size: clamp(2.8rem, 4vw, 4.2rem);
+    font-weight: 700;
+    letter-spacing: -0.05em;
+    line-height: 1.2;
+}
+
+.feedback-copy p {
+    max-width: 61rem;
+    margin: 0 0 2.2rem;
+    color: var(--color-muted);
+    font-size: 1.5rem;
+}
+
+.feedback-form {
+    display: grid;
+    gap: 1.6rem;
+    margin-top: 2.8rem;
+}
+
+.feedback-fieldset {
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+
+.feedback-label {
+    display: block;
+    margin-bottom: 0.7rem;
+    color: var(--color-ink);
+    font-size: 1.35rem;
+    font-weight: 600;
+}
+
+.feedback-label span {
+    color: var(--color-muted);
+    font-size: 1.15rem;
+    font-weight: 400;
+}
+
+.feedback-rating {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.9rem;
+}
+
+.feedback-rating label {
+    display: flex;
+    min-width: 4.4rem;
+    min-height: 4.2rem;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0 0.8rem;
+    border: 0.1rem solid rgba(128, 100, 181, 0.2);
+    border-radius: 1rem;
+    background: var(--color-white);
+    color: var(--color-ink);
+    cursor: pointer;
+    font-size: 1.35rem;
+    font-weight: 600;
+}
+
+.feedback-rating input {
+    accent-color: var(--color-purple);
+}
+
+.feedback-textarea,
+.feedback-select {
+    width: 100%;
+    padding: 1.2rem 1.4rem;
+    border: 0.1rem solid rgba(128, 100, 181, 0.24);
+    border-radius: 1.2rem;
+    background: var(--color-white);
+    color: var(--color-ink);
+    font: inherit;
+    font-size: 1.35rem;
+}
+
+.feedback-textarea {
+    min-height: 9rem;
+    resize: vertical;
+}
+
+.feedback-select {
+    min-height: 4.8rem;
+}
+
+.feedback-textarea:focus-visible,
+.feedback-select:focus-visible,
+.feedback-rating input:focus-visible {
+    outline: 0.3rem solid #f29bc8;
+    outline-offset: 0.2rem;
+}
+
+.feedback-form-actions {
+    display: grid;
+    justify-items: start;
+    gap: 0.8rem;
+}
+
+.feedback-button {
+    gap: 1rem;
+}
+
+.feedback-button:disabled {
+    cursor: wait;
+    opacity: 0.7;
+    transform: none;
+}
+
+.feedback-privacy-note,
+.feedback-form-status {
+    margin: 0;
+    color: var(--color-muted);
+    font-size: 1.2rem;
+}
+
+.feedback-form-status {
+    min-height: 2rem;
+}
+
+.feedback-form-status.is-success {
+    color: #28613b;
+}
+
+.feedback-form-status.is-warning {
+    color: #805a16;
+}
+
+.feedback-form-status.is-error {
+    color: #a33145;
+}
+
+.feedback-honeypot {
+    position: absolute;
+    left: -10000rem;
+    width: 0.1rem;
+    height: 0.1rem;
+    overflow: hidden;
+}
+
 .reviews-section .section-shell {
     padding-top: 8rem;
     padding-bottom: 9rem;
@@ -1633,6 +1809,11 @@ img {
         min-height: auto;
     }
 
+    .feedback-card {
+        gap: 2.4rem;
+        padding: 3.2rem;
+    }
+
     .footer-inner {
         flex-wrap: wrap;
     }
@@ -1886,6 +2067,43 @@ img {
     .reviews-section .section-shell {
         padding-top: 6rem;
         padding-bottom: 6rem;
+    }
+
+    .feedback-section {
+        padding: 5rem 0;
+    }
+
+    .feedback-card {
+        width: calc(100% - 4rem);
+        grid-template-columns: 1fr;
+        justify-items: center;
+        gap: 2rem;
+        padding: 3.2rem 2rem;
+        border-radius: 2.4rem;
+        text-align: center;
+    }
+
+    .feedback-copy {
+        width: 100%;
+    }
+
+    .feedback-icon {
+        width: 7.2rem;
+        height: 7.2rem;
+        font-size: 4.6rem;
+    }
+
+    .feedback-copy h2 {
+        font-size: 3.2rem;
+    }
+
+    .feedback-button {
+        width: min(100%, 26rem);
+        justify-content: center;
+    }
+
+    .feedback-form-actions {
+        justify-items: center;
     }
 
     .review-grid {
