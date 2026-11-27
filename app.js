@@ -583,22 +583,20 @@ feedbackForm.addEventListener("submit", async (event) => {
     feedbackSubmit.textContent = "Enviando...";
 
     try {
-        const response = await fetch(`${window.supabaseConfig.url}/rest/v1/feedbacks`, {
-            method: "POST",
-            headers: {
-                apikey: window.supabaseConfig.publishableKey,
-                Authorization: `Bearer ${window.supabaseConfig.publishableKey}`,
-                "Content-Type": "application/json",
-                Prefer: "return=minimal"
-            },
-            body: JSON.stringify(feedback)
+        const { data, error } = await supabaseClient.functions.invoke("send-feedback", {
+            body: feedback
         });
 
-        if (!response.ok) throw new Error(`Não foi possível salvar o feedback: ${response.status}`);
+        if (error) throw error;
+        if (!data?.saved || typeof data.emailSent !== "boolean") {
+            throw new Error("Resposta inválida do serviço de feedback.");
+        }
 
         feedbackForm.reset();
-        feedbackStatus.classList.add("is-success");
-        feedbackStatus.textContent = "Obrigada! Seu feedback foi enviado para nossa equipe.";
+        feedbackStatus.classList.add(data.emailSent ? "is-success" : "is-warning");
+        feedbackStatus.textContent = data.emailSent
+            ? "Obrigada! Seu feedback anônimo foi salvo e enviado à nossa equipe."
+            : "Seu feedback anônimo foi salvo no site. A notificação por e-mail ainda não está configurada.";
     } catch (error) {
         console.error("Não foi possível enviar o feedback.", error);
         feedbackStatus.classList.add("is-error");

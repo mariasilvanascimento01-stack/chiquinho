@@ -32,15 +32,14 @@ O formulário da seção **Feedbacks** é enviado para uma Edge Function. Cada r
 Antes de publicar:
 
 1. Aplique `supabase/migrations/20261125000000_create_feedback_submissions.sql` pelo SQL Editor do Supabase.
-2. Crie uma conta no Resend, verifique um domínio para envio e gere uma chave de API.
-3. Vincule o projeto pelo Supabase CLI e cadastre os segredos no projeto:
+2. Crie uma conta no Resend e gere uma chave de API. Para produção, verifique um domínio de envio no Resend.
+3. No Supabase, abra **Edge Functions → Secrets** e cadastre:
 
-   ```powershell
-   supabase link --project-ref SEU_PROJECT_REF
-   supabase secrets set RESEND_API_KEY=SUA_CHAVE_RESEND FEEDBACK_TO_EMAIL=SEU_EMAIL FEEDBACK_FROM_EMAIL="Chiquinha Feedback <feedback@SEU_DOMINIO_VERIFICADO>"
-   ```
+   - `RESEND_API_KEY`: chave criada no Resend.
+   - `FEEDBACK_TO_EMAIL`: e-mail que receberá as respostas.
+   - `FEEDBACK_FROM_EMAIL`: `Chiquinha Feedback <feedback@SEU_DOMINIO_VERIFICADO>`.
 
-   Use o e-mail de destino desejado no lugar de `SEU_EMAIL`. Não coloque essas chaves no código nem as envie pelo chat.
+   Não coloque a chave no código nem a envie pelo chat. Para testes, o Resend permite o remetente `Chiquinha Feedback <onboarding@resend.dev>` conforme as restrições da conta.
 4. Publique a função:
 
    ```powershell
