@@ -12,10 +12,10 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css?v=46c3b39">
+    <link rel="stylesheet" href="style.css?v=google-feedback">
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="supabase-config.js?v=46c3b39"></script>
-    <script src="app.js?v=feedback-email" defer></script>
+    <script src="app.js?v=google-feedback" defer></script>
 </head>
 <body>
     <header class="site-header">
@@ -239,49 +239,14 @@
                     <span class="eyebrow">Conta pra gente</span>
                     <h2 id="feedback-title">Sua opinião é importante!</h2>
                     <p>Seu carinho e suas ideias ajudam a deixar cada experiência ainda mais gostosa. Compartilhe com a gente como foi seu momento Chiquinha.</p>
-                    <form class="feedback-form" id="feedback-form">
-                        <fieldset class="feedback-fieldset">
-                            <legend class="feedback-label">Quantas estrelas você dá para a Chiquinha?</legend>
-                            <div class="feedback-rating">
-                                <label><input type="radio" name="rating" value="1" required><span>1</span></label>
-                                <label><input type="radio" name="rating" value="2"><span>2</span></label>
-                                <label><input type="radio" name="rating" value="3"><span>3</span></label>
-                                <label><input type="radio" name="rating" value="4"><span>4</span></label>
-                                <label><input type="radio" name="rating" value="5"><span>5</span></label>
-                            </div>
-                        </fieldset>
-                        <div class="feedback-field">
-                            <label class="feedback-label" for="feedback-products">O que você achou dos nossos produtos?</label>
-                            <textarea class="feedback-textarea" id="feedback-products" name="product_feedback" rows="3" maxlength="2000" required></textarea>
-                        </div>
-                        <div class="feedback-field">
-                            <label class="feedback-label" for="feedback-service">Como foi sua experiência com nosso atendimento?</label>
-                            <select class="feedback-select" id="feedback-service" name="service_rating" required>
-                                <option value="" selected disabled>Selecione uma opção</option>
-                                <option value="Excelente">Excelente</option>
-                                <option value="Bom">Bom</option>
-                                <option value="Regular">Regular</option>
-                                <option value="Ruim">Ruim</option>
-                            </select>
-                        </div>
-                        <div class="feedback-field">
-                            <label class="feedback-label" for="feedback-improvement">O que podemos melhorar? <span>(opcional)</span></label>
-                            <textarea class="feedback-textarea" id="feedback-improvement" name="improvement" rows="3" maxlength="2000"></textarea>
-                        </div>
-                        <div class="feedback-field">
-                            <label class="feedback-label" for="feedback-comment">Deixe um comentário ou sugestão <span>(opcional)</span></label>
-                            <textarea class="feedback-textarea" id="feedback-comment" name="comment" rows="3" maxlength="2000"></textarea>
-                        </div>
-                        <div class="feedback-honeypot" aria-hidden="true">
-                            <label for="feedback-website">Deixe este campo vazio</label>
-                            <input id="feedback-website" name="website" type="text" tabindex="-1" autocomplete="off">
-                        </div>
-                        <div class="feedback-form-actions">
-                            <button class="button feedback-button" type="submit">Enviar feedback <span aria-hidden="true">→</span></button>
-                            <p class="feedback-privacy-note">Seu feedback é anônimo. Não inclua dados pessoais; a resposta será enviada à nossa equipe.</p>
-                            <p class="feedback-form-status" role="status" aria-live="polite"></p>
-                        </div>
-                    </form>
+                    <p class="feedback-privacy-note">Responda anonimamente pelo formulário oficial abaixo. Ele não solicita nome nem e-mail.</p>
+                    <iframe
+                        class="feedback-google-form"
+                        src="https://docs.google.com/forms/d/e/1FAIpQLSfQ39CzLl6EZYtOxMfs0cXZZXjxmoPL7DCphGxk5lUk6IOf_Q/viewform?embedded=true"
+                        title="Formulário anônimo de feedback da Chiquinho"
+                        loading="lazy"
+                        referrerpolicy="strict-origin-when-cross-origin"
+                    ></iframe>
                 </div>
             </div>
         </section>
