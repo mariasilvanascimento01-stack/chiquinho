@@ -42,8 +42,8 @@ Deno.serve(async (request: Request) => {
     const feedbackToEmail = Deno.env.get("FEEDBACK_TO_EMAIL");
     const feedbackFromEmail = Deno.env.get("FEEDBACK_FROM_EMAIL");
 
-    if (!supabaseUrl || !serviceRoleKey || !resendApiKey || !feedbackToEmail || !feedbackFromEmail) {
-        console.error("Feedback service is missing required environment configuration.");
+    if (!supabaseUrl || !serviceRoleKey) {
+        console.error("Feedback service is missing required Supabase environment configuration.");
         return jsonResponse(503, { error: "O serviço de feedback ainda não está configurado." });
     }
 
@@ -123,6 +123,10 @@ Deno.serve(async (request: Request) => {
         `O que podemos melhorar: ${improvement || "Não informado"}`,
         `Comentário ou sugestão: ${comment || "Não informado"}`
     ].join("\n\n");
+
+    if (!resendApiKey || !feedbackToEmail || !feedbackFromEmail) {
+        return jsonResponse(200, { saved: true, emailSent: false });
+    }
 
     try {
         const emailResponse = await fetch("https://api.resend.com/emails", {

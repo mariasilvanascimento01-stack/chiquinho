@@ -603,7 +603,18 @@ feedbackForm.addEventListener("submit", async (event) => {
     } catch (error) {
         console.error("Não foi possível enviar o feedback.", error);
         feedbackStatus.classList.add("is-error");
-        feedbackStatus.textContent = "Não foi possível enviar agora. Tente novamente em alguns instantes.";
+        const subject = encodeURIComponent("Novo feedback - Chiquinha Sorvetes");
+        const body = encodeURIComponent([
+            `Nota: ${feedback.rating}/5`,
+            `Produtos: ${feedback.product_feedback || "Não informado"}`,
+            `Atendimento: ${feedback.service_rating}`,
+            `Melhorias: ${feedback.improvement || "Não informado"}`,
+            `Comentário: ${feedback.comment || "Não informado"}`
+        ].join("\n\n"));
+        window.location.href = `mailto:maria.silva.nascimento.01@aluno.edu.pi.gov.br?subject=${subject}&body=${body}`;
+        feedbackStatus.classList.remove("is-error");
+        feedbackStatus.classList.add("is-warning");
+        feedbackStatus.textContent = "O feedback foi preparado no seu aplicativo de e-mail. Confirme o envio.";
     } finally {
         feedbackSubmit.disabled = false;
         feedbackSubmit.textContent = "Enviar feedback →";
