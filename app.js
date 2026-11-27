@@ -563,7 +563,7 @@ feedbackForm.addEventListener("submit", async (event) => {
     feedbackStatus.className = "feedback-form-status";
     feedbackStatus.textContent = "";
 
-    if (!supabaseClient) {
+    if (!window.supabaseConfig?.url || !window.supabaseConfig?.publishableKey) {
         feedbackStatus.classList.add("is-error");
         feedbackStatus.textContent = "O envio de feedback ainda não está configurado.";
         return;
@@ -583,38 +583,26 @@ feedbackForm.addEventListener("submit", async (event) => {
     feedbackSubmit.textContent = "Enviando...";
 
     try {
-        const { data, error } = await supabaseClient.functions.invoke("send-feedback", {
-            body: feedback
+        const response = await fetch(`${window.supabaseConfig.url}/rest/v1/feedbacks`, {
+            method: "POST",
+            headers: {
+                apikey: window.supabaseConfig.publishableKey,
+                Authorization: `Bearer ${window.supabaseConfig.publishableKey}`,
+                "Content-Type": "application/json",
+                Prefer: "return=minimal"
+            },
+            body: JSON.stringify(feedback)
         });
 
-        if (error) throw error;
-        if (!data?.saved || typeof data.emailSent !== "boolean") {
-            throw new Error("Resposta inválida do serviço de feedback.");
-        }
+        if (!response.ok) throw new Error(`Não foi possível salvar o feedback: ${response.status}`);
 
         feedbackForm.reset();
-        if (data.emailSent) {
-            feedbackStatus.classList.add("is-success");
-            feedbackStatus.textContent = "Obrigada! Seu feedback foi enviado para nossa equipe.";
-        } else {
-            feedbackStatus.classList.add("is-warning");
-            feedbackStatus.textContent = "Seu feedback foi salvo, mas não foi possível enviar a notificação por e-mail.";
-        }
+        feedbackStatus.classList.add("is-success");
+        feedbackStatus.textContent = "Obrigada! Seu feedback foi enviado para nossa equipe.";
     } catch (error) {
         console.error("Não foi possível enviar o feedback.", error);
         feedbackStatus.classList.add("is-error");
-        const subject = encodeURIComponent("Novo feedback - Chiquinha Sorvetes");
-        const body = encodeURIComponent([
-            `Nota: ${feedback.rating}/5`,
-            `Produtos: ${feedback.product_feedback || "Não informado"}`,
-            `Atendimento: ${feedback.service_rating}`,
-            `Melhorias: ${feedback.improvement || "Não informado"}`,
-            `Comentário: ${feedback.comment || "Não informado"}`
-        ].join("\n\n"));
-        window.location.href = `mailto:maria.silva.nascimento.01@aluno.edu.pi.gov.br?subject=${subject}&body=${body}`;
-        feedbackStatus.classList.remove("is-error");
-        feedbackStatus.classList.add("is-warning");
-        feedbackStatus.textContent = "O feedback foi preparado no seu aplicativo de e-mail. Confirme o envio.";
+        feedbackStatus.textContent = "Não foi possível enviar agora. Tente novamente em alguns instantes.";
     } finally {
         feedbackSubmit.disabled = false;
         feedbackSubmit.textContent = "Enviar feedback →";
